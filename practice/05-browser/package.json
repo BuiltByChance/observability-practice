@@ -1,0 +1,12 @@
+{
+  "name": "study-17-05-browser",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild browser.js --bundle --format=iife --outfile=app.js"
+  },
+  "devDependencies": {
+    "@sentry/browser": "11.27.0",
+    "esbuild": "0.28.2"
+  }
+}

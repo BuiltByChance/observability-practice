@@ -1,0 +1,14 @@
+{
+  "name": "study-17-06-rum",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test policy.test.mjs",
+    "build": "esbuild integrations.mjs --bundle --platform=browser --outdir=dist --format=esm --splitting"
+  },
+  "devDependencies": {
+    "@newrelic/browser-agent": "1.325.0",
+    "esbuild": "0.28.2",
+    "logrocket": "12.5.0"
+  }
+}

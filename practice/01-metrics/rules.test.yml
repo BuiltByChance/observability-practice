@@ -1,0 +1,42 @@
+rule_files: [rules.yml]
+evaluation_interval: 10s
+tests:
+  - name: sustained failures
+    interval: 10s
+    input_series:
+      - series: 'shelf_http_requests_total{job="shelf",status="200"}'
+        values: '0+8x15'
+      - series: 'shelf_http_requests_total{job="shelf",status="503"}'
+        values: '0+2x15'
+    alert_rule_test:
+      - eval_time: 20s
+        alertname: ShelfErrorShare
+        exp_alerts: []
+      - eval_time: 90s
+        alertname: ShelfErrorShare
+        exp_alerts:
+          - exp_labels:
+              job: shelf
+              severity: warning
+            exp_annotations:
+              summary: "Shelf has a sustained 5xx share above 10%"
+  - name: too little traffic
+    interval: 10s
+    input_series:
+      - series: 'shelf_http_requests_total{job="shelf",status="503"}'
+        values: '0+1x15'
+    alert_rule_test:
+      - eval_time: 90s
+        alertname: ShelfErrorShare
+        exp_alerts: []
+  - name: healthy
+    interval: 10s
+    input_series:
+      - series: 'shelf_http_requests_total{job="shelf",status="200"}'
+        values: '0+99x15'
+      - series: 'shelf_http_requests_total{job="shelf",status="503"}'
+        values: '0+1x15'
+    alert_rule_test:
+      - eval_time: 90s
+        alertname: ShelfErrorShare
+        exp_alerts: []

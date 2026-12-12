@@ -1,0 +1,4 @@
+{"service":"shelf","route":"/books","status":200,"elapsed_ms":14,"request_id":"lab-a"}
+{"service":"shelf","route":"/books","status":200,"elapsed_ms":221,"request_id":"lab-b"}
+{"service":"shelf","route":"/books","status":503,"elapsed_ms":12,"request_id":"lab-c"}
+{"service":"shelf","route":"/books","status":200,"elapsed_ms":24,"request_id":"lab-d"}

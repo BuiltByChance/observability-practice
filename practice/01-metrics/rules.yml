@@ -1,0 +1,17 @@
+groups:
+  - name: shelf
+    rules:
+      - alert: ShelfErrorShare
+        expr: |
+          (
+            sum by (job) (rate(shelf_http_requests_total{job="shelf",status=~"5.."}[1m]))
+            /
+            sum by (job) (rate(shelf_http_requests_total{job="shelf"}[1m]))
+          ) > 0.10
+          and on (job)
+          sum by (job) (increase(shelf_http_requests_total{job="shelf"}[1m])) >= 20
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Shelf has a sustained 5xx share above 10%"

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:">
+<title>书目服务 · 请求追踪</title>
+<style>
+body{margin:0 auto;padding:6vh 20px;max-width:760px;background:#f5f4ee;color:#163430;font:17px/1.8 system-ui,sans-serif}
+small{color:#166351;font-weight:700}h1{font-size:clamp(26px,5vw,40px);line-height:1.25;margin:12px 0}p{margin:8px 0 20px}
+button{padding:10px 16px;background:#155e51;color:white;border:0;border-radius:7px;font-size:16px;cursor:pointer;margin:4px}button[data-mode=fail]{background:#934522}
+pre{border-radius:12px;background:#173933;color:#eefdf6;padding:22px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-size:15px}button:focus-visible{outline:3px solid #d18023;outline-offset:3px}
+</style>
+<main>
+<small>本地实验　/　请求记录</small>
+<h1>哪一次请求失败了？</h1>
+<p>依次发送三种请求。用下方编号在 events.ndjson 找到同一次调用，比较浏览器总耗时和服务端处理时间。</p>
+<button data-mode="normal">正常查询</button>
+<button data-mode="slow">延迟 200 毫秒</button>
+<button data-mode="fail">模拟 503</button>
+<pre aria-live="polite" id="result">还没有请求</pre>
+<small>只使用本地模拟数据。错误事件由 Sentry 浏览器 SDK 生成，保留在页面内存里。</small>
+</main>
+<script src="/app.js"></script>
+</html>

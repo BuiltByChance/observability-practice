@@ -1,0 +1,10 @@
+apiVersion: 1
+providers:
+  - name: Shelf Workshop
+    folder: Shelf
+    type: file
+    disableDeletion: true
+    allowUiUpdates: false
+    updateIntervalSeconds: 10
+    options:
+      path: ${SHELF_PANELS}
