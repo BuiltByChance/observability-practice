@@ -1,6 +1,8 @@
 # 在 Bash 中读懂美元符号、引号、重定向和管道
 
-[← 上一篇](ops.md)　·　[基础目录](README.md)　·　[下一篇 →](python.md)
+[← 上一篇](ops.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](python.md)
+
+[先猜结果，再一步步核对](../walk.md#walk-quotes)
 
 很多 Linux 实验在启动程序以前，会出现几行 `export`、`"$HOME/..."` 或 `$(...)`。它们由命令解释器 Bash 先处理，处理完才轮到后面的程序拿到参数。理解「这一行交给哪个程序」「它最后收到几个参数」，长命令就能拆开读。
 
@@ -78,8 +80,8 @@ show_args "Blue Sea" 17
 
 </details>
 
-[Bash 的引号](https://www.gnu.org/software/bash/manual/html_node/Quoting.html)　·　[变量展开](https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html)　·　[重定向](https://www.gnu.org/software/bash/manual/html_node/Redirections.html)　·　[管道](https://www.gnu.org/software/bash/manual/html_node/Pipelines.html)
+[Bash 的引号](https://www.gnu.org/software/bash/manual/html_node/Quoting.html)　·　[变量展开](https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html)　·　[重定向](https://www.gnu.org/software/bash/manual/bash.html#Redirections)　·　[管道](https://www.gnu.org/software/bash/manual/bash.html#Pipelines)
 
 ---
 
-[← 上一篇](ops.md)　·　[基础目录](README.md)　·　[下一篇 →](python.md)
+[先猜结果，再一步步核对](../walk.md#walk-quotes)　·　[← 上一篇](ops.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](python.md)

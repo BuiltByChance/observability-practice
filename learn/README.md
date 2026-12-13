@@ -1,8 +1,16 @@
 # 服务监控、日志与前端观测 · 从头学
 
-[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)
+[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[查语法](basics/symbols.md)　·　[逐步看](walk.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)
 
 先区分「有人说慢」「请求确实慢」「慢在某一步」。亲手读几个时间和计数值，再决定该看日志、指标还是浏览器。
+
+## 先完成一件小事　查清慢和失败是不是同一次
+
+[单位、百分比、速率与分位数](basics/numbers.md) → [Python 变量、缩进、列表、字典和循环](basics/python.md) → [Python 按行读日志、拆列和求和](basics/py-table.md) → [监控](monitoring.md) → [可观测性](observability.md)
+
+先用四行数据算错误率，再找出失败和最慢的请求编号，区分现象和原因。
+
+## 逐篇学习
 
 第一次读代码，先按 [基础课目录](basics/README.md) 选择要补的写法。每篇开头给出本篇会用到的基础。遇到长程序先跟一组明确输入，看执行到哪一行时结果发生变化。
 
@@ -26,4 +34,4 @@
 
 ---
 
-[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)
+[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[查语法](basics/symbols.md)　·　[逐步看](walk.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)
