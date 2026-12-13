@@ -6,6 +6,18 @@
 
 **实测**　Python HTTP 服务、Prometheus 与 promtool 3.17.0。真实抓取指标，检查一次慢请求、一次 503、告警进入与低流量抑制
 
+<details>
+<summary>本章文件 · 6 份</summary>
+
+- [.gitignore](.gitignore)
+- [prometheus.yml](prometheus.yml)
+- [rules.test.yml](rules.test.yml)
+- [rules.yml](rules.yml)
+- [shelf.py](shelf.py)
+- [traffic.py](traffic.py)
+
+</details>
+
 <a id="learn-c0504"></a><a id="learn-c0505"></a><a id="learn-c0506"></a>
 
 <details>
@@ -13,15 +25,15 @@
 
 **监控（Monitoring）**　持续收集并检查系统行为，围绕已知风险设置指标、阈值与告警。关注用户是否能完成操作，以及故障持续多久。
 
-[sre.google](https://sre.google/sre-book/monitoring-distributed-systems/)
+[sre.google](https://sre.google/sre-book/monitoring-distributed-systems/)　·　[独立练习](#try-c0504)
 
 **可观测性（Observability）**　通过系统对外产生的信号推断内部行为。指标展示范围，日志记录事件细节，追踪连接同一次请求经过的服务和耗时。
 
-[opentelemetry.io](https://opentelemetry.io/docs/concepts/observability-primer/)
+[opentelemetry.io](https://opentelemetry.io/docs/concepts/observability-primer/)　·　[独立练习](#try-c0505)
 
 **Prometheus**　按指标名和标签组织时间序列，常通过定期抓取端点采样，使用 PromQL 查询、聚合与生成告警规则。
 
-[prometheus.io · 1](https://prometheus.io/docs/introduction/overview/)　·　[prometheus.io · 2](https://prometheus.io/docs/practices/naming/)
+[prometheus.io · 1](https://prometheus.io/docs/introduction/overview/)　·　[prometheus.io · 2](https://prometheus.io/docs/practices/naming/)　·　[独立练习](#try-c0506)
 
 </details>
 
@@ -261,6 +273,55 @@ tests:
 **独立验收**　保留 Prometheus，先停掉 shelf.py。观察 up 变为 0。随后恢复服务并主动调用失败路径，这次 up 应为 1，503 计数却上升。为前一种故障另写一条抓取告警。为连续两个健康窗口增加恢复断言。真实系统还应设计低流量关键操作的独立检查，不能让最小流量条件遮蔽所有故障。
 
 [官方入门](https://prometheus.io/docs/prometheus/latest/getting_started/) · [PromQL 函数](https://prometheus.io/docs/prometheus/latest/querying/functions/) · [规则的单元测试](https://prometheus.io/docs/prometheus/latest/configuration/unit_testing_rules/)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-c0504"></a>
+
+### 监控（Monitoring）
+
+让服务先返回一次 503，再停止采集目标。如何在监控中区分两种异常？
+
+<details>
+<summary>核对做法与结果</summary>
+
+对照业务响应码计数和 up。503 发生时 /metrics 仍可正常抓取，停止服务后 up 变为 0。没有流量与没有采集样本也要分别标记，不能都显示为零错误。
+
+[回看讲解](#learn-c0504)
+
+</details>
+
+<a id="try-c0505"></a>
+
+### 可观测性（Observability）
+
+要回答「最慢请求是否就是失败请求」，只看错误率和 P95 够吗？
+
+<details>
+<summary>核对做法与结果</summary>
+
+指标指示异常程度，按请求 ID 关联日志，再分别按耗时排序与按状态过滤。本例最慢是 lab-b，失败是 lab-c。把高基数请求号放进日志，避免给每个请求各建指标时间序列。
+
+[回看讲解](#learn-c0505)
+
+</details>
+
+<a id="try-c0506"></a>
+
+### Prometheus
+
+给 Prometheus 规则添两个样本。一组低流量全部失败，一组持续高比例失败。
+
+<details>
+<summary>核对做法与结果</summary>
+
+用 promtool check rules 和 promtool test rules 验证。前者受最小请求量抑制，后者需要满足整个 for 时间才触发。对计数器先 rate 再聚合，并另设采集失败的检查。
+
+[回看讲解](#learn-c0506)
+
+</details>
 
 ---
 

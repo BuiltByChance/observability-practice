@@ -6,6 +6,17 @@
 
 **部分实测**　两个真实 SDK 的浏览器入口已打包。Node 测试用替身验证同意条件、参数筛选与事件次数。未初始化远程项目、回放会话或发送数据
 
+<details>
+<summary>本章文件 · 5 份</summary>
+
+- [.gitignore](.gitignore)
+- [integrations.mjs](integrations.mjs)
+- [package.json](package.json)
+- [policy.mjs](policy.mjs)
+- [policy.test.mjs](policy.test.mjs)
+
+</details>
+
 <a id="learn-f0706"></a><a id="learn-f0707"></a>
 
 <details>
@@ -13,11 +24,11 @@
 
 **LogRocket**　LogRocket 可通过记录 DOM 及其变化重建会话，帮助理解错误发生前后用户进行了哪些操作、界面显示了什么。
 
-[docs.logrocket.com](https://docs.logrocket.com/reference/dom)
+[docs.logrocket.com](https://docs.logrocket.com/reference/dom)　·　[独立练习](#try-f0706)
 
 **New Relic**　New Relic 的浏览器监测通过页面端代理收集加载、交互、异步请求和 JavaScript 错误等信息，便于从整体趋势下钻到具体页面。
 
-[docs.newrelic.com](https://docs.newrelic.com/docs/browser/browser-monitoring/getting-started/introduction-browser-monitoring/)
+[docs.newrelic.com](https://docs.newrelic.com/docs/browser/browser-monitoring/getting-started/introduction-browser-monitoring/)　·　[独立练习](#try-f0707)
 
 </details>
 
@@ -149,6 +160,40 @@ test("one lookup, two tools, a single synthetic error", () => {
 给 report 依次传入 199、200、201 毫秒。期望 slow 为 false、true、true。再送入负数与 NaN，均不生成动作。若新增 build 字段，只允许有限的发布版本格式，同时确认伪造的 email、input 仍未透传。上线前应在测试账号与合成数据上核对实际网络内容、后台数据和退出同意后的行为。
 
 [LogRocket 初始化](https://docs.logrocket.com/reference/init) · [DOM 处理](https://docs.logrocket.com/reference/dom) · [网络过滤](https://docs.logrocket.com/reference/network) · [自定义动作](https://docs.logrocket.com/reference/track) · [New Relic 浏览器 SDK](https://github.com/newrelic/newrelic-browser-agent) · [addPageAction](https://docs.newrelic.com/docs/browser/new-relic-browser/browser-apis/addpageaction/) · [noticeError](https://docs.newrelic.com/docs/browser/new-relic-browser/browser-apis/noticeerror/)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-f0706"></a>
+
+### LogRocket
+
+在 LogRocket 接入代码中找到「尚未同意」的分支，并验证敏感输入与网络内容的处理方式。
+
+<details>
+<summary>核对做法与结果</summary>
+
+用模拟 SDK 证明未获同意时不会初始化或记录。获准时检查 DOM 遮盖、网络与控制台选项，只传限定的 BookLookup 字段。模拟测试还需与真实测试站回放抽查分开。
+
+[回看讲解](#learn-f0706)
+
+</details>
+
+<a id="try-f0707"></a>
+
+### New Relic
+
+对 New Relic 的本地策略输入 200/199ms、200/200ms、503/301ms，分别记录动作与错误。
+
+<details>
+<summary>核对做法与结果</summary>
+
+有效记录都生成 BookLookup 页面动作，slow 依次为假、真、真，只有 503 触发一次 noticeError。确认只使用状态组与受限耗时，未将原始用户标识作为聚合属性。
+
+[回看讲解](#learn-f0707)
+
+</details>
 
 ---
 

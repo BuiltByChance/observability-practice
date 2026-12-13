@@ -6,7 +6,17 @@
 - 01 → 02 需要 Prometheus 与 Grafana。03 → 04 共享一套临时 Elastic 环境。06 的 SDK 只做本地测试与打包，不向外上传用户行为。
 - 章节按不同机器条件拆开。先用样本证明链路可用，再换成自行生成的假数据。操作日志时区分原始事件、聚合指标与抽样记录。
 
-[下载源码与笔记 ZIP](https://github.com/BuiltByChance/observability-practice/archive/refs/heads/main.zip)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[系列目录](https://github.com/BuiltByChance/web-protocols-review)
+[下载源码与笔记 ZIP](https://github.com/BuiltByChance/observability-practice/archive/refs/heads/main.zip)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/observability-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
+
+**6 章 · 15 个条目 · 15 道分项练习与对应解法 · 1 项综合验收**
+
+## 第一次动手
+
+从仓库下载 ZIP 并解压。准备 Python 3.11+，进入 [practice/01-metrics](practice/01-metrics/README.md)。
+
+一个终端执行 `python shelf.py`。另一个终端在同一目录执行 `python traffic.py`。
+
+**通过条件**　检查 events.ndjson 里的四次请求，找到一次 503 和一条较慢的成功记录。
 
 ## 从一次慢请求找到具体的日志、指标与页面行为
 
@@ -33,3 +43,11 @@
 ## 怎样核对
 
 每章开头注明实际验证的环境和边界。章内可展开概念回顾和原始资料。示例使用练习数据，真实系统还需根据版本、权限、容量与部署环境核对。
+
+**离线复习**　解压后打开 `workshop.html`，可按关键词找讲解、复制代码、做题并在本机记录进度。首次装依赖和查阅外部资料可能需要网络。
+
+## 接着练
+
+[11　微服务、网关与反向代理](https://github.com/BuiltByChance/distributed-services-practice)　·　[18　版本控制与持续交付](https://github.com/BuiltByChance/git-cicd-practice)
+
+[跨专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)　·　[双窗口综合项目](https://github.com/BuiltByChance/web-protocols-review/blob/main/practice/project/README.md)

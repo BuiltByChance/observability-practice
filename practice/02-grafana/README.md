@@ -6,6 +6,17 @@
 
 **实测**　Grafana 13.3.2 Linux、Prometheus 3.17.0。核对文件预置的数据源与仪表盘，实际通过 Grafana 数据源 API 执行四个面板查询
 
+<details>
+<summary>本章文件 · 5 份</summary>
+
+- [.gitignore](.gitignore)
+- [dashboards/shelf.json](dashboards/shelf.json)
+- [provisioning/dashboards/shelf.yaml](provisioning/dashboards/shelf.yaml)
+- [provisioning/datasources/shelf.yaml](provisioning/datasources/shelf.yaml)
+- [run.sh](run.sh)
+
+</details>
+
 <a id="learn-c0507"></a>
 
 <details>
@@ -13,7 +24,7 @@
 
 **Grafana**　用数据源查询、面板和仪表盘组织指标、日志等视图，可通过变量和统一时间范围对照多个维度的变化。
 
-[grafana.com](https://grafana.com/docs/grafana/latest/fundamentals/dashboards-overview/)
+[grafana.com](https://grafana.com/docs/grafana/latest/fundamentals/dashboards-overview/)　·　[独立练习](#try-c0507)
 
 </details>
 
@@ -110,6 +121,25 @@ bash run.sh
 **改写题**　副本增加后按 instance 分组观察状态。把某个副本模拟成只有失败流量，比较两个比例的算术平均与「所有副本失败总量除以请求总量」。只有流量权重相同时两者才会自然一致。保存改后的 JSON 并验证重新加载后仍能显示。
 
 [安装](https://grafana.com/docs/grafana/latest/setup-grafana/installation/debian/) · [文件预置](https://grafana.com/docs/grafana/latest/administration/provisioning/) · [经典直方图](https://prometheus.io/docs/practices/histograms/)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-c0507"></a>
+
+### Grafana
+
+在 Grafana 重建错误率和耗时面板。只有四次请求时，为什么 25% 和 420 毫秒不能直接描述某一次请求？
+
+<details>
+<summary>核对做法与结果</summary>
+
+用一次失败除以四次得 25%。经典直方图的分位数取决于桶边界与插值，0.42 秒是估计值。先核对数据源 UID、时间范围、秒和毫秒换算，再与事件明细交叉验证。
+
+[回看讲解](#learn-c0507)
+
+</details>
 
 ---
 

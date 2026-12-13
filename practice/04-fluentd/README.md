@@ -6,6 +6,14 @@
 
 **实测**　Fluentd 1.18.0、Ruby 3.2、Elasticsearch 和 Kibana 9.5.7。真实追尾、文件缓冲、按 ID 写入和重复事件回放，Kibana 数据视图创建成功
 
+<details>
+<summary>本章文件 · 2 份</summary>
+
+- [.gitignore](.gitignore)
+- [fluent.conf](fluent.conf)
+
+</details>
+
 <a id="learn-c0513"></a><a id="learn-c0514"></a>
 
 <details>
@@ -13,11 +21,11 @@
 
 **EFK Stack**　由 Elasticsearch、Fluentd、Kibana 组成的日志方案。Fluentd 常部署在节点侧，采集并丰富容器日志，再交给 Elasticsearch。
 
-[docs.fluentd.org](https://docs.fluentd.org/container-deployment/kubernetes)
+[docs.fluentd.org](https://docs.fluentd.org/container-deployment/kubernetes)　·　[独立练习](#try-c0513)
 
 **Fluentd**　通过输入、过滤、标签路由、缓冲和输出插件组织事件流，常用于统一多个日志来源并转发到不同目的地。
 
-[docs.fluentd.org · 1](https://docs.fluentd.org/)　·　[docs.fluentd.org · 2](https://docs.fluentd.org/configuration/buffer-section)
+[docs.fluentd.org · 1](https://docs.fluentd.org/)　·　[docs.fluentd.org · 2](https://docs.fluentd.org/configuration/buffer-section)　·　[独立练习](#try-c0514)
 
 </details>
 
@@ -104,6 +112,40 @@ python ../03-elk/inspect_logs.py view fluent
 **改写题**　把 input 变成按小时滚动的文件。用两个不同文件分别写同一请求的不同阶段。先观察相同 ID 的覆盖，再把文档键改成事件 ID。此时应保留两条事件，同时保留共同的 request_id 便于查询。
 
 [tail](https://docs.fluentd.org/input/tail) · [record_transformer](https://docs.fluentd.org/filter/record_transformer) · [HTTP 输出](https://docs.fluentd.org/output/http) · [缓冲配置](https://docs.fluentd.org/configuration/buffer-section)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-c0513"></a>
+
+### EFK Stack
+
+把 ELK 中的采集端替换为 Fluentd。两条管道使用同一批事件，怎样验证替换未改变结论？
+
+<details>
+<summary>核对做法与结果</summary>
+
+写入独立索引，比较文档数、状态计数、最慢请求和失败编号。两边预期 3 个 200、1 个 503。pipeline 可不同，其他业务字段和时间单位应保持一致。
+
+[回看讲解](#learn-c0513)
+
+</details>
+
+<a id="try-c0514"></a>
+
+### Fluentd
+
+重放一条已读事件，再重启 Fluentd。怎样区分位置文件、缓冲与下游去重？
+
+<details>
+<summary>核对做法与结果</summary>
+
+pos_file 标记输入读到哪里，文件缓冲存放待输出内容，稳定文档地址让重复写入不增加摘要数。比较输入行数、缓冲与最终 _count。位置文件不能替代业务去重。
+
+[回看讲解](#learn-c0514)
+
+</details>
 
 ---
 

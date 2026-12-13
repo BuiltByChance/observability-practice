@@ -6,6 +6,17 @@
 
 **实测**　Chrome 移动宽度、真实 Sentry 浏览器 SDK、内存 transport，验证 200、慢速 200、503、错误计数及日志关联。无外部事件上传
 
+<details>
+<summary>本章文件 · 5 份</summary>
+
+- [.gitignore](.gitignore)
+- [browser.js](browser.js)
+- [demo.py](demo.py)
+- [index.html](index.html)
+- [package.json](package.json)
+
+</details>
+
 <a id="learn-f0704"></a><a id="learn-f0705"></a>
 
 <details>
@@ -13,15 +24,15 @@
 
 **前端监控（Real User Monitoring，RUM）**　前端监控收集异常、性能与请求信息。真实用户监测在实际访问中采样，把指标和页面、版本、设备等维度关联起来。
 
-[web.dev](https://web.dev/articles/vitals-field-measurement-best-practices)
+[web.dev](https://web.dev/articles/vitals-field-measurement-best-practices)　·　[独立练习](#try-f0704)
 
 **Sentry**　Sentry 可采集前端异常并呈现调用栈。Source Map 描述发布脚本与源文件的位置关系，帮助把压缩后的错误还原到可读代码。
 
-[docs.sentry.io](https://docs.sentry.io/platforms/javascript/sourcemaps/)
+[docs.sentry.io](https://docs.sentry.io/platforms/javascript/sourcemaps/)　·　[独立练习](#try-f0705)
 
 </details>
 
-## 两只时钟测到的不是同一段时间
+## 两只时钟各自测了哪一段时间
 
 用户看到的等待可能包含调度、网络、服务处理、响应下载、解析和渲染。本章用浏览器的 performance.now 记录从 fetch 发起到 JSON 解析完的耗时，服务端只计模拟处理部分。它们没有相同的起止点。不能直接把两者之差当成网络延迟，更不能把它当成页面渲染完成时间。
 
@@ -135,9 +146,43 @@ buttons.forEach(b => b.addEventListener("click", () => load(b.dataset.mode)));
 
 ## 独立验收
 
-给服务增加可控的坏 JSON 响应。让页面区分「HTTP 状态错误」「解析错误」「请求没拿到响应」，三者各用不同的固定类型。不要把原始响应体直接粘进异常。继续让成功请求通过，故意移除 X-Request-ID，观察 beforeSend 丢弃该次事件的行为。想监测这类问题时，单独记录缺失计数而不是编造编号。
+给服务增加可控的坏 JSON 响应。让页面区分「HTTP 状态错误」「解析错误」「请求没拿到响应」，三者各用不同的固定类型。不要把原始响应体直接粘进异常。继续让成功请求通过，故意移除 X-Request-ID，观察 beforeSend 丢弃该次事件的行为。想监测这类问题时，单独记录缺失计数，并让编号保持缺失。
 
 [Sentry 事件过滤](https://docs.sentry.io/platforms/javascript/configuration/filtering/) · [传输层](https://docs.sentry.io/platforms/javascript/configuration/transports/) · [初始化选项](https://docs.sentry.io/platforms/javascript/configuration/options/)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-f0704"></a>
+
+### 前端监控（Real User Monitoring，RUM）
+
+按正常、慢速、失败各点击一次，同时记录浏览器用时和服务器日志的耗时。
+
+<details>
+<summary>核对做法与结果</summary>
+
+按 X-Request-ID 配对。浏览器计时包含请求传输和读取正文等工作，服务计时范围不同。HTTP 503 仍可让 fetch 正常取得响应，业务层应单独检查状态。
+
+[回看讲解](#learn-f0704)
+
+</details>
+
+<a id="try-f0705"></a>
+
+### Sentry
+
+给 Sentry 的本地事件附加一个无关字段，再试缺少合法请求编号的事件。
+
+<details>
+<summary>核对做法与结果</summary>
+
+在 beforeSend 只重建允许发送的字段，额外数据应消失，非法编号返回 null。用内存 transport 核对事件数和 tags，不必把演示数据上传到外部系统。
+
+[回看讲解](#learn-f0705)
+
+</details>
 
 ---
 

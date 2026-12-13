@@ -6,6 +6,16 @@
 
 **实测**　Elasticsearch、Logstash、Kibana 均为 9.5.7。实际导入、聚合、排序，用 Kibana API 建数据视图。界面步骤供手动复现
 
+<details>
+<summary>本章文件 · 4 份</summary>
+
+- [events.ndjson](events.ndjson)
+- [inspect_logs.py](inspect_logs.py)
+- [kibana.yml](kibana.yml)
+- [shelf.conf](shelf.conf)
+
+</details>
+
 <a id="learn-c0508"></a><a id="learn-c0509"></a><a id="learn-c0510"></a><a id="learn-c0511"></a><a id="learn-c0512"></a>
 
 <details>
@@ -13,23 +23,23 @@
 
 **日志聚合（Log Aggregation）**　从不同主机与容器集中收集事件，统一字段、时间和来源，再存入可查询的系统。查询不再依赖原始机器一直存在。
 
-[Kubernetes 文档](https://kubernetes.io/docs/concepts/cluster-administration/logging/)
+[Kubernetes 文档](https://kubernetes.io/docs/concepts/cluster-administration/logging/)　·　[独立练习](#try-c0508)
 
 **ELK Stack**　经典组合包括 Elasticsearch、Logstash、Kibana。常见流向为 Logstash 接入和处理事件，Elasticsearch 存储索引，Kibana 查询展示。
 
-[elastic.co](https://www.elastic.co/docs/get-started/the-stack)
+[elastic.co](https://www.elastic.co/docs/get-started/the-stack)　·　[独立练习](#try-c0509)
 
 **Elasticsearch 日志索引**　把结构化事件作为文档建立索引，字段映射决定可执行的搜索、排序与聚合方式。时间序列日志也可组织为数据流。
 
-[elastic.co](https://www.elastic.co/docs/manage-data/data-store/mapping)
+[elastic.co](https://www.elastic.co/docs/manage-data/data-store/mapping)　·　[独立练习](#try-c0510)
 
 **Logstash**　事件管道通常由输入、过滤和输出组成，可从多种来源读取日志，提取字段、转换类型并发送到目标系统。
 
-[elastic.co](https://www.elastic.co/docs/reference/logstash)
+[elastic.co](https://www.elastic.co/docs/reference/logstash)　·　[独立练习](#try-c0511)
 
 **Kibana**　面向 Elasticsearch 数据的探索、分析与可视化界面，可在 Discover 核对原始文档，再用仪表盘把查询组织为可复用视图。
 
-[elastic.co · 1](https://www.elastic.co/docs/explore-analyze/dashboards)　·　[elastic.co · 2](https://www.elastic.co/docs/explore-analyze/discover)
+[elastic.co · 1](https://www.elastic.co/docs/explore-analyze/dashboards)　·　[elastic.co · 2](https://www.elastic.co/docs/explore-analyze/discover)　·　[独立练习](#try-c0512)
 
 </details>
 
@@ -180,6 +190,85 @@ else:
 **独立练习**　重复导入同一文件，结果仍为 4 条。再往实验副本加一条新的 503 且使用新 ID，此时应为 2/5。修改自己的验证断言。要继续下一章，请保留 Elasticsearch 和 Kibana。练习结束按采集器、Kibana、Elasticsearch 的顺序停止自己启动的进程。
 
 [stdin](https://www.elastic.co/docs/reference/logstash/plugins/plugins-inputs-stdin) · [字段转换](https://www.elastic.co/docs/reference/logstash/plugins/plugins-filters-mutate) · [写入索引](https://www.elastic.co/docs/reference/logstash/plugins/plugins-outputs-elasticsearch) · [数据视图](https://www.elastic.co/docs/explore-analyze/find-and-organize/data-views) · [Discover](https://www.elastic.co/docs/explore-analyze/discover)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-c0508"></a>
+
+### 日志聚合（Log Aggregation）
+
+为两台应用实例设计同一份结构化访问日志。如何在汇总后找出一条慢请求并避免记录隐私内容？
+
+<details>
+<summary>核对做法与结果</summary>
+
+统一事件时间、服务、实例、request_id、状态码和耗时单位。允许清单中不放正文、Cookie 与授权值。跨机器查同一编号并标明事件阶段，不能只按时间戳猜测关联。
+
+[回看讲解](#learn-c0508)
+
+</details>
+
+<a id="try-c0509"></a>
+
+### ELK Stack
+
+给 Elasticsearch、Logstash、Kibana 各设计一项独立验收。仪表页空白时先查哪一步？
+
+<details>
+<summary>核对做法与结果</summary>
+
+从输入事件和 Logstash 解析结果开始，确认目标索引和 _count 为 4，再检查数据视图、时间字段和范围。直接查询能返回 4 条而页面为空时，优先检查显示层配置。
+
+[回看讲解](#learn-c0509)
+
+</details>
+
+<a id="try-c0510"></a>
+
+### Elasticsearch 日志索引
+
+将状态码与耗时按数值建映射，request_id 按精确值建索引。一个请求有开始和结束两条日志时，应怎样选文档 ID？
+
+<details>
+<summary>核对做法与结果</summary>
+
+单条汇总可按 request_id 幂等写入。多事件时加入阶段或独立事件标识，重放同一事件仍写同一文档，不同真实事件不会互相覆盖。用范围过滤和精确查询各验一次。
+
+[回看讲解](#learn-c0510)
+
+</details>
+
+<a id="try-c0511"></a>
+
+### Logstash
+
+给 Logstash 输入补一条缺 request_id 和一条来自其他服务的记录。预期索引数量是否增加？
+
+<details>
+<summary>核对做法与结果</summary>
+
+本例 filter 会丢弃这两条。核对 JSON 编解码、字段数值类型、pipeline 标记和输出索引。遗失合法事件时要记录拒收原因或使用受控错误通道，不能只看进程是否存活。
+
+[回看讲解](#learn-c0511)
+
+</details>
+
+<a id="try-c0512"></a>
+
+### Kibana
+
+用 Kibana Discover 分别找出失败请求和耗时至少 200ms 的成功请求。
+
+<details>
+<summary>核对做法与结果</summary>
+
+选择对应数据视图与事件时段，使用 `service:"shelf" and status >= 500` 与 `status:200 and elapsed_ms >= 200`。结果分别指向 lab-c 和 lab-b。保存查询前核对字段类型。
+
+[回看讲解](#learn-c0512)
+
+</details>
 
 ---
 
