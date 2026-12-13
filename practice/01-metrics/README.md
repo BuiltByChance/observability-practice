@@ -1,6 +1,6 @@
 # 01　从四次书目请求看出错误、慢响应和抓取中断
 
-[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-grafana/README.md)
+[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-grafana/README.md)
 
 **验收目标**　能给服务设计低基数指标，写 PromQL，区分服务失败和监控采集失败，并测试告警何时应该触发。
 
@@ -19,6 +19,8 @@
 </details>
 
 <a id="learn-c0504"></a><a id="learn-c0505"></a><a id="learn-c0506"></a>
+
+**先读懂这一步**　[监控](../../learn/monitoring.md)　·　[可观测性](../../learn/observability.md)　·　[Prometheus](../../learn/prometheus.md)
 
 <details>
 <summary>先修回顾与原始资料 · 监控 / 可观测性 / Prometheus</summary>
@@ -325,4 +327,4 @@ tests:
 
 ---
 
-[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-grafana/README.md)
+[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-grafana/README.md)

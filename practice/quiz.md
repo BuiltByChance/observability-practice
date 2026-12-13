@@ -1,6 +1,6 @@
 # 服务监控、日志与前端观测 · 自测
 
-[回到专题首页](../README.md)　·　[按词找练习](index.md)
+[从头学](../learn/README.md)　·　[基础语法](../learn/basics/README.md)　·　[回到专题首页](../README.md)　·　[按词找练习](index.md)
 
 先回答，再展开核对。能解释原理后，回到对应小节，改动一个输入或条件，预测并检查结果。
 
@@ -15,7 +15,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[监控（Monitoring）](01-metrics/README.md#learn-c0504)**　持续收集并检查系统行为，围绕已知风险设置指标、阈值与告警。关注用户是否能完成操作，以及故障持续多久。
+**[监控（Monitoring）](../learn/monitoring.md)**　持续收集并检查系统行为，围绕已知风险设置指标、阈值与告警。关注用户是否能完成操作，以及故障持续多久。
 
 观察查询成功率和延迟分位数，设置最小流量及持续时间，避免极少量请求导致比例剧烈波动。
 
@@ -30,7 +30,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[可观测性（Observability）](01-metrics/README.md#learn-c0505)**　通过系统对外产生的信号推断内部行为。指标展示范围，日志记录事件细节，追踪连接同一次请求经过的服务和耗时。
+**[可观测性（Observability）](../learn/observability.md)**　通过系统对外产生的信号推断内部行为。指标展示范围，日志记录事件细节，追踪连接同一次请求经过的服务和耗时。
 
 指标提示详情页变慢，追踪显示库存调用占大部分时间，再沿 trace ID 查那次库存查询的日志和版本信息。
 
@@ -45,7 +45,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[Prometheus](01-metrics/README.md#learn-c0506)**　按指标名和标签组织时间序列，常通过定期抓取端点采样，使用 PromQL 查询、聚合与生成告警规则。
+**[Prometheus](../learn/prometheus.md)**　按指标名和标签组织时间序列，常通过定期抓取端点采样，使用 PromQL 查询、聚合与生成告警规则。
 
 对计数器用 `sum(rate(http_requests_total[5m]))` 得到近期平均每秒请求数。按服务分组能比较不同服务的吞吐。
 
@@ -64,7 +64,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[Grafana](02-grafana/README.md#learn-c0507)**　用数据源查询、面板和仪表盘组织指标、日志等视图，可通过变量和统一时间范围对照多个维度的变化。
+**[Grafana](../learn/grafana.md)**　用数据源查询、面板和仪表盘组织指标、日志等视图，可通过变量和统一时间范围对照多个维度的变化。
 
 同一面板组展示入口流量、5xx 比例和响应耗时，再按集群筛选，对照发布注释定位开始异常的时间。
 
@@ -83,7 +83,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[日志聚合（Log Aggregation）](03-elk/README.md#learn-c0508)**　从不同主机与容器集中收集事件，统一字段、时间和来源，再存入可查询的系统。查询不再依赖原始机器一直存在。
+**[日志聚合（Log Aggregation）](../learn/log-aggregation.md)**　从不同主机与容器集中收集事件，统一字段、时间和来源，再存入可查询的系统。查询不再依赖原始机器一直存在。
 
 每条日志保存服务名、实例标识、请求标识和时间。旧 Pod 已被替换，仍可跨副本还原故障时发生的事件。
 
@@ -98,7 +98,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[ELK Stack](03-elk/README.md#learn-c0509)**　经典组合包括 Elasticsearch、Logstash、Kibana。常见流向为 Logstash 接入和处理事件，Elasticsearch 存储索引，Kibana 查询展示。
+**[ELK Stack](../learn/elk-stack.md)**　经典组合包括 Elasticsearch、Logstash、Kibana。常见流向为 Logstash 接入和处理事件，Elasticsearch 存储索引，Kibana 查询展示。
 
 将访问记录按规则解析成路径、耗时和状态码，索引后在 Kibana 统计最近一小时最常返回 502 的路径。
 
@@ -113,7 +113,7 @@ ELK 的缩写顺序与数据流不一致。遇到面板没数据，要沿采集�
 <details>
 <summary>展开核对</summary>
 
-**[Elasticsearch 日志索引](03-elk/README.md#learn-c0510)**　把结构化事件作为文档建立索引，字段映射决定可执行的搜索、排序与聚合方式。时间序列日志也可组织为数据流。
+**[Elasticsearch 日志索引](../learn/elasticsearch-logs.md)**　把结构化事件作为文档建立索引，字段映射决定可执行的搜索、排序与聚合方式。时间序列日志也可组织为数据流。
 
 将耗时保存为数字、路径标识保存为 keyword、消息保存为 text。这样既能聚合路径，也能检索错误描述。
 
@@ -128,7 +128,7 @@ ELK 的缩写顺序与数据流不一致。遇到面板没数据，要沿采集�
 <details>
 <summary>展开核对</summary>
 
-**[Logstash](03-elk/README.md#learn-c0511)**　事件管道通常由输入、过滤和输出组成，可从多种来源读取日志，提取字段、转换类型并发送到目标系统。
+**[Logstash](../learn/logstash.md)**　事件管道通常由输入、过滤和输出组成，可从多种来源读取日志，提取字段、转换类型并发送到目标系统。
 
 把一行访问日志里的耗时提取成数字，把时间统一到标准时间字段，再发送到 Elasticsearch 供区间查询。
 
@@ -143,7 +143,7 @@ ELK 的缩写顺序与数据流不一致。遇到面板没数据，要沿采集�
 <details>
 <summary>展开核对</summary>
 
-**[Kibana](03-elk/README.md#learn-c0512)**　面向 Elasticsearch 数据的探索、分析与可视化界面，可在 Discover 核对原始文档，再用仪表盘把查询组织为可复用视图。
+**[Kibana](../learn/kibana.md)**　面向 Elasticsearch 数据的探索、分析与可视化界面，可在 Discover 核对原始文档，再用仪表盘把查询组织为可复用视图。
 
 用时间范围和服务名筛出异常事件，检查单条记录后按路径聚合计数，保存为值班面板。
 
@@ -162,7 +162,7 @@ ELK 的缩写顺序与数据流不一致。遇到面板没数据，要沿采集�
 <details>
 <summary>展开核对</summary>
 
-**[EFK Stack](04-fluentd/README.md#learn-c0513)**　由 Elasticsearch、Fluentd、Kibana 组成的日志方案。Fluentd 常部署在节点侧，采集并丰富容器日志，再交给 Elasticsearch。
+**[EFK Stack](../learn/efk-stack.md)**　由 Elasticsearch、Fluentd、Kibana 组成的日志方案。Fluentd 常部署在节点侧，采集并丰富容器日志，再交给 Elasticsearch。
 
 每个节点运行采集器，补上命名空间和 Pod 名称。值班者在 Kibana 按命名空间过滤故障记录。
 
@@ -177,7 +177,7 @@ ELK 的缩写顺序与数据流不一致。遇到面板没数据，要沿采集�
 <details>
 <summary>展开核对</summary>
 
-**[Fluentd](04-fluentd/README.md#learn-c0514)**　通过输入、过滤、标签路由、缓冲和输出插件组织事件流，常用于统一多个日志来源并转发到不同目的地。
+**[Fluentd](../learn/fluentd.md)**　通过输入、过滤、标签路由、缓冲和输出插件组织事件流，常用于统一多个日志来源并转发到不同目的地。
 
 给入口和应用日志打不同标签，入口日志补充节点信息，应用日志解析 JSON，再分别发送到目标索引。
 
@@ -196,7 +196,7 @@ ELK 的缩写顺序与数据流不一致。遇到面板没数据，要沿采集�
 <details>
 <summary>展开核对</summary>
 
-**[前端监控（Real User Monitoring，RUM）](05-browser/README.md#learn-f0704)**　前端监控收集异常、性能与请求信息。真实用户监测在实际访问中采样，把指标和页面、版本、设备等维度关联起来。
+**[前端监控（Real User Monitoring，RUM）](../learn/real-user-monitoring.md)**　前端监控收集异常、性能与请求信息。真实用户监测在实际访问中采样，把指标和页面、版本、设备等维度关联起来。
 
 新版首页整体数据稳定，但按设备分组后发现只有旧款手机的交互延迟变高。接着在相近设备上尝试复现。
 
@@ -211,7 +211,7 @@ ELK 的缩写顺序与数据流不一致。遇到面板没数据，要沿采集�
 <details>
 <summary>展开核对</summary>
 
-**[Sentry](05-browser/README.md#learn-f0705)**　Sentry 可采集前端异常并呈现调用栈。Source Map 描述发布脚本与源文件的位置关系，帮助把压缩后的错误还原到可读代码。
+**[Sentry](../learn/sentry.md)**　Sentry 可采集前端异常并呈现调用栈。Source Map 描述发布脚本与源文件的位置关系，帮助把压缩后的错误还原到可读代码。
 
 线上报告指向 `app.js` 第一行某一列。将该次构建对应的映射上传并正确关联后，新事件可定位到原组件中的具体行。
 
@@ -230,7 +230,7 @@ ELK 的缩写顺序与数据流不一致。遇到面板没数据，要沿采集�
 <details>
 <summary>展开核对</summary>
 
-**[LogRocket](06-rum/README.md#learn-f0706)**　LogRocket 可通过记录 DOM 及其变化重建会话，帮助理解错误发生前后用户进行了哪些操作、界面显示了什么。
+**[LogRocket](../learn/logrocket.md)**　LogRocket 可通过记录 DOM 及其变化重建会话，帮助理解错误发生前后用户进行了哪些操作、界面显示了什么。
 
 回放显示提示框遮住了提交按钮。若某块区域包含私人资料，可用 `data-private` 让回放保留空间而隐藏内容。
 
@@ -245,7 +245,7 @@ ELK 的缩写顺序与数据流不一致。遇到面板没数据，要沿采集�
 <details>
 <summary>展开核对</summary>
 
-**[New Relic](06-rum/README.md#learn-f0707)**　New Relic 的浏览器监测通过页面端代理收集加载、交互、异步请求和 JavaScript 错误等信息，便于从整体趋势下钻到具体页面。
+**[New Relic](../learn/new-relic.md)**　New Relic 的浏览器监测通过页面端代理收集加载、交互、异步请求和 JavaScript 错误等信息，便于从整体趋势下钻到具体页面。
 
 发现结算页变慢后，先看异步请求耗时是否也升高，再核对客户端处理时间和同一时段的服务端记录。
 

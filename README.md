@@ -1,5 +1,9 @@
 # 服务监控、日志与前端观测实战笔记
 
+先区分「有人说慢」「请求确实慢」「慢在某一步」。亲手读几个时间和计数值，再决定该看日志、指标还是浏览器。
+
+**第一次学**　[从保存文件、运行命令开始](learn/basics/README.md)　·　[第 1 篇　监控，从四次查书中数出一次失败和一次等待](learn/monitoring.md)　·　[全部 15 篇讲解](learn/README.md)
+
 书目页的一次失败和一次延迟，分别在指标、日志和页面上留下什么？从写一个被采集的服务开始，建立四块仪表盘，用两条日志管道定位单次事件，再在浏览器里验证错误上报和隐私边界。
 
 - 快速开始可先跑 05，它复用 01 的 Python 服务。只需 Node、Python 和浏览器，无需第三方账号。
@@ -9,6 +13,34 @@
 [下载源码与笔记 ZIP](https://github.com/BuiltByChance/observability-practice/archive/refs/heads/main.zip)　·　[首次运行指南](https://github.com/BuiltByChance/web-protocols-review/blob/main/GETTING_STARTED.md)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/observability-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
 
 **6 章 · 15 个条目 · 15 道分项练习与对应解法 · 1 道改错挑战 · 1 项综合验收**
+
+## 按技术从头看
+
+先看讲解中的例子，合上答案自己改一个条件，再到配套实作对照源码。
+
+**01　从四次书目请求看出错误、慢响应和抓取中断**
+
+[监控](learn/monitoring.md)　·　[可观测性](learn/observability.md)　·　[Prometheus](learn/prometheus.md)
+
+**02　Grafana 把错误比例、延迟和采集状态放在同一屏**
+
+[Grafana](learn/grafana.md)
+
+**03　ELK 把散落日志变成能按请求编号调查的索引**
+
+[日志聚合](learn/log-aggregation.md)　·　[ELK Stack](learn/elk-stack.md)　·　[Elasticsearch 日志索引](learn/elasticsearch-logs.md)　·　[Logstash](learn/logstash.md)　·　[Kibana](learn/kibana.md)
+
+**04　EFK 追踪新增行，区分读取位置和写入确认**
+
+[EFK Stack](learn/efk-stack.md)　·　[Fluentd](learn/fluentd.md)
+
+**05　浏览器里点一次失败，用请求编号找到同一条服务端日志**
+
+[前端监控](learn/real-user-monitoring.md)　·　[Sentry](learn/sentry.md)
+
+**06　给 LogRocket 和 New Relic 定义同一个可核对的页面动作**
+
+[LogRocket](learn/logrocket.md)　·　[New Relic](learn/new-relic.md)
 
 ## 第一次动手
 

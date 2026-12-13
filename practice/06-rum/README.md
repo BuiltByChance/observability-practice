@@ -1,6 +1,6 @@
 # 06　给 LogRocket 和 New Relic 定义同一个可核对的页面动作
 
-[← 上一章](../05-browser/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)
+[← 上一章](../05-browser/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)
 
 **验收目标**　能用固定事件和字段设计一次浏览器观测，区分会话回放、趋势分析与异常调查，先在离线测试中检查采集边界。
 
@@ -18,6 +18,8 @@
 </details>
 
 <a id="learn-f0706"></a><a id="learn-f0707"></a>
+
+**先读懂这一步**　[LogRocket](../../learn/logrocket.md)　·　[New Relic](../../learn/new-relic.md)
 
 <details>
 <summary>先修回顾与原始资料 · LogRocket / New Relic</summary>
@@ -115,7 +117,7 @@ export async function activate({ consent, project, browserOptions }) {
 FROM PageAction
 SELECT count(*), percentile(durationMs, 95)
 WHERE actionName = 'BookLookup'
-FACET group
+FACET `group`
 SINCE 30 minutes ago
 ```
 
@@ -197,4 +199,4 @@ test("one lookup, two tools, a single synthetic error", () => {
 
 ---
 
-[← 上一章](../05-browser/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)
+[← 上一章](../05-browser/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)

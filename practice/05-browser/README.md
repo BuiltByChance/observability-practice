@@ -1,6 +1,6 @@
 # 05　浏览器里点一次失败，用请求编号找到同一条服务端日志
 
-[← 上一章](../04-fluentd/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-rum/README.md)
+[← 上一章](../04-fluentd/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-rum/README.md)
 
 **验收目标**　能区分浏览器体验与服务端耗时，在 fetch 里识别 HTTP 错误，控制错误事件包含的字段。
 
@@ -18,6 +18,8 @@
 </details>
 
 <a id="learn-f0704"></a><a id="learn-f0705"></a>
+
+**先读懂这一步**　[前端监控](../../learn/real-user-monitoring.md)　·　[Sentry](../../learn/sentry.md)
 
 <details>
 <summary>先修回顾与原始资料 · 前端监控 / Sentry</summary>
@@ -186,4 +188,4 @@ buttons.forEach(b => b.addEventListener("click", () => load(b.dataset.mode)));
 
 ---
 
-[← 上一章](../04-fluentd/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-rum/README.md)
+[← 上一章](../04-fluentd/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-rum/README.md)

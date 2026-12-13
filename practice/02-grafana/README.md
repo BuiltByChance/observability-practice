@@ -1,6 +1,6 @@
 # 02　Grafana 把错误比例、延迟和采集状态放在同一屏
 
-[← 上一章](../01-metrics/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-elk/README.md)
+[← 上一章](../01-metrics/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-elk/README.md)
 
 **验收目标**　会用文件配置数据源和仪表盘，诊断 25% 错误率与 420 毫秒 P95 能说明什么。
 
@@ -18,6 +18,8 @@
 </details>
 
 <a id="learn-c0507"></a>
+
+**先读懂这一步**　[Grafana](../../learn/grafana.md)
 
 <details>
 <summary>先修回顾与原始资料 · Grafana</summary>
@@ -143,4 +145,4 @@ bash run.sh
 
 ---
 
-[← 上一章](../01-metrics/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-elk/README.md)
+[← 上一章](../01-metrics/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-elk/README.md)

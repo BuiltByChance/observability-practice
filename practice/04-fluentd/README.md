@@ -1,6 +1,6 @@
 # 04　EFK 追踪新增行，区分读取位置和写入确认
 
-[← 上一章](../03-elk/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-browser/README.md)
+[← 上一章](../03-elk/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-browser/README.md)
 
 **验收目标**　能设置 tail 的位置文件、路由标签、缓冲和输出，证明一条重复行不会把四份请求摘要变成五份。
 
@@ -15,6 +15,8 @@
 </details>
 
 <a id="learn-c0513"></a><a id="learn-c0514"></a>
+
+**先读懂这一步**　[EFK Stack](../../learn/efk-stack.md)　·　[Fluentd](../../learn/fluentd.md)
 
 <details>
 <summary>先修回顾与原始资料 · EFK Stack / Fluentd</summary>
@@ -149,4 +151,4 @@ pos_file 标记输入读到哪里，文件缓冲存放待输出内容，稳定�
 
 ---
 
-[← 上一章](../03-elk/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-browser/README.md)
+[← 上一章](../03-elk/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-browser/README.md)

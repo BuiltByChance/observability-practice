@@ -1,6 +1,6 @@
 # 03　ELK 把散落日志变成能按请求编号调查的索引
 
-[← 上一章](../02-grafana/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-fluentd/README.md)
+[← 上一章](../02-grafana/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-fluentd/README.md)
 
 **验收目标**　能搭建单机采集链路，显式声明字段，查询最慢和失败的请求，在 Kibana 中按请求编号定位。
 
@@ -17,6 +17,8 @@
 </details>
 
 <a id="learn-c0508"></a><a id="learn-c0509"></a><a id="learn-c0510"></a><a id="learn-c0511"></a><a id="learn-c0512"></a>
+
+**先读懂这一步**　[日志聚合](../../learn/log-aggregation.md)　·　[ELK Stack](../../learn/elk-stack.md)　·　[Elasticsearch 日志索引](../../learn/elasticsearch-logs.md)　·　[Logstash](../../learn/logstash.md)　·　[Kibana](../../learn/kibana.md)
 
 <details>
 <summary>先修回顾与原始资料 · 日志聚合 / ELK Stack / Elasticsearch 日志索引 / Logstash / Kibana</summary>
@@ -272,4 +274,4 @@ else:
 
 ---
 
-[← 上一章](../02-grafana/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-fluentd/README.md)
+[← 上一章](../02-grafana/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-fluentd/README.md)
