@@ -103,6 +103,25 @@ histogram_quantile(0.95, sum by (le) (rate(shelf_http_duration_seconds_bucket{jo
 
 [查询入门](https://prometheus.io/docs/prometheus/latest/querying/basics/)　·　[rate 与分位数](https://prometheus.io/docs/prometheus/latest/querying/functions/)　·　[告警规则](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/)
 
+## 换个情况，自己判断
+
+Prometheus 抓取目标的 up 为 1，同一服务刚刚有一次查书返回 503。两者是否矛盾？
+
+- **A**　矛盾，up 为 1 保证所有网址返回 200
+- **B**　矛盾，每次出现 503 都会让整个进程立刻退出
+- **C**　不矛盾，指标端点可抓取，业务端点仍可能报错
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** up 表达这次采集是否成功。查书请求的失败需要看业务状态计数等信号。
+
+**如果你选了 A**　抓到指标只能证明抓取本身成功，无法替其他请求担保。
+
+**如果你选了 B**　进程可以在继续运行时主动对某条请求返回暂不可用。
+
+</details>
+
 ---
 
 **继续动手**　[从四次书目请求看出错误、慢响应和抓取中断](../practice/01-metrics/README.md)　·　[独立完成一道变式](../practice/01-metrics/README.md#try-c0506)

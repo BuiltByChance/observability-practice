@@ -65,6 +65,25 @@ LCP 关注主要大块内容何时呈现，INP 关注交互到下一次绘制的
 
 [Fetch 的错误处理](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)　·　[性能时钟](https://developer.mozilla.org/en-US/docs/Web/API/Performance/now)　·　[网页核心指标](https://web.dev/articles/vitals)
 
+## 换个情况，自己判断
+
+浏览器从点击到显示结果用了 360 毫秒，服务日志显示处理只花了 12 毫秒。能断言网络就是 348 毫秒吗？
+
+- **A**　可以直接认定后台日志一定写错了
+- **B**　不能，还要量前端排队、解析和更新等时间
+- **C**　可以，全部差值必然都是服务器传输正文的时间
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 两段测量的起点和终点不同。用请求标记对齐后，还要增加中间时间点才能进一步定位。
+
+**如果你选了 A**　服务端只记自己处理的时段，两份数字完全可能同时正确。
+
+**如果你选了 C**　点击后的等待和收到数据后的界面处理也会计入 360 毫秒。
+
+</details>
+
 ---
 
 **继续动手**　[浏览器里点一次失败，用请求编号找到同一条服务端日志](../practice/05-browser/README.md)　·　[独立完成一道变式](../practice/05-browser/README.md#try-f0704)

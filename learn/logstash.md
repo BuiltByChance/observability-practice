@@ -66,6 +66,25 @@ output {
 
 [条件与字段引用](https://www.elastic.co/docs/reference/logstash/event-dependent-configuration)　·　[mutate](https://www.elastic.co/docs/reference/logstash/plugins/plugins-filters-mutate)　·　[stdout](https://www.elastic.co/docs/reference/logstash/plugins/plugins-outputs-stdout)
 
+## 换个情况，自己判断
+
+Logstash 接到的 JSON 有时把 elapsed&#95;ms 写成 "12"，有时写成 12。要让后续统一按毫秒做数值比较，应在哪里处理？
+
+- **A**　把字段重命名为 elapsed&#95;number 就会自动改变值类型
+- **B**　把展示标签从毫秒换成秒，但数值全部保持原样
+- **C**　解析结构后把字段规范成数值，检查转换失败的异常样本
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 相同外观可能对应不同类型。解析和类型转换分两步核对，才能确认后面读到的确实是数。
+
+**如果你选了 A**　字段名只负责标识。原值的引号不会随改名自动消失。
+
+**如果你选了 B**　这会造成数量单位错误，原有的类型混用也仍然存在。
+
+</details>
+
 ---
 
 **继续动手**　[ELK 把散落日志变成能按请求编号调查的索引](../practice/03-elk/README.md)　·　[独立完成一道变式](../practice/03-elk/README.md#try-c0511)

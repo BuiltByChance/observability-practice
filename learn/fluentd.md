@@ -68,6 +68,25 @@ python ../03-elk/inspect_logs.py verify fluent
 
 [tail](https://docs.fluentd.org/input/tail)　·　[过滤插件](https://docs.fluentd.org/filter/record_transformer)　·　[HTTP 输出](https://docs.fluentd.org/output/http)
 
+## 换个情况，自己判断
+
+Fluentd 的位置文件已经前移，目标索引暂时还搜不到这条日志。下一步怎样区分“已读”和“已送达”？
+
+- **A**　位置文件变大就等于目标已持久化并能立即搜索
+- **B**　删除所有缓冲再等目标出现这条记录
+- **C**　查缓冲与重试，再对照目标事件
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 位置文件说明源文件读到哪儿。事件还可能等待批量发送、重试或目标端刷新。
+
+**如果你选了 A**　读取进度和目标接收结果发生在链条的不同环节，前者不能证明后者。
+
+**如果你选了 B**　尚未送达的内容可能就在缓冲中，直接丢弃会损失排查和恢复所需的数据。
+
+</details>
+
 ---
 
 **继续动手**　[EFK 追踪新增行，区分读取位置和写入确认](../practice/04-fluentd/README.md)　·　[独立完成一道变式](../practice/04-fluentd/README.md#try-c0514)

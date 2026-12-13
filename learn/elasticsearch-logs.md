@@ -68,6 +68,25 @@ GET shelf-elk-lab/_search
 
 [term 精确匹配](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-term-query)　·　[range 范围](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-range-query)　·　[按字段分桶](https://www.elastic.co/docs/reference/aggregations/search-aggregations-bucket-terms-aggregation)
 
+## 换个情况，自己判断
+
+日志有耗时 9 和 120 毫秒，想按耗时排大小，同时按完整请求号 lab-17 精确过滤。字段怎样建更合适？
+
+- **A**　把请求编号中的数字提出来当耗时排序
+- **B**　两者都用字符串，按字符从小到大肯定是 9 再到 120
+- **C**　耗时用数值字段，请求号用 keyword
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 数值字段有数值顺序，keyword 按完整值匹配。两个字段服务于不同的查询条件。
+
+**如果你选了 A**　请求号是标识，17 未必和处理时间有任何关系。
+
+**如果你选了 B**　按字符比较会先比较首字符，1 排在 9 前面，这和数值大小不同。
+
+</details>
+
 ---
 
 **继续动手**　[ELK 把散落日志变成能按请求编号调查的索引](../practice/03-elk/README.md)　·　[独立完成一道变式](../practice/03-elk/README.md#try-c0510)

@@ -71,6 +71,25 @@ attach 的开头返回了 `() => {}`，即一个可以调用但不做事的函�
 
 [初始化](https://docs.logrocket.com/reference/init)　·　[自定义事件与筛选](https://docs.logrocket.com/reference/track)　·　[网络采集选项](https://docs.logrocket.com/reference/network)
 
+## 换个情况，自己判断
+
+LogRocket 的 BookLookup 事件只在收到查询结果后记录。某次回放中有人点击两下，却只有一条事件。能否推出只点击过一次？
+
+- **A**　不能，事件代表收到了查询结果，另一次可能尚未完成
+- **B**　能，回放中的第二次点击一定是第二个用户
+- **C**　能，一条结果事件在任何情况下都必然对应全部点击
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 先核对记录发生的时机。要直接回答点击次数，应使用有相应授权且数据范围合适的点击记录。
+
+**如果你选了 B**　同一用户可以重复操作，事件数没有提供切换用户的证据。
+
+**如果你选了 C**　在结果阶段记录会漏掉没有走到结果阶段的尝试。
+
+</details>
+
 ---
 
 **继续动手**　[给 LogRocket 和 New Relic 定义同一个可核对的页面动作](../practice/06-rum/README.md)　·　[独立完成一道变式](../practice/06-rum/README.md#try-f0706)

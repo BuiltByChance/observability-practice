@@ -80,6 +80,25 @@ SINCE 30 minutes ago
 
 [页面动作](https://docs.newrelic.com/docs/browser/new-relic-browser/browser-apis/addpageaction/)　·　[错误记录](https://docs.newrelic.com/docs/browser/new-relic-browser/browser-apis/noticeerror/)　·　[NRQL 语法](https://docs.newrelic.com/docs/nrql/nrql-syntax-clauses-functions/)
 
+## 换个情况，自己判断
+
+按本课 New Relic 策略，一次合法的 503 查询记录一个页面动作和一条错误。共 3 次成功、2 次 503，一共查询了几次？
+
+- **A**　5 次，另外有两条错误记录
+- **B**　2 次，只计算错误记录
+- **C**　7 次，把所有页面动作和错误相加
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 每次查询记一次动作。两个错误是其中两次的附加信息，把它们另当查询会重复计数。
+
+**如果你选了 B**　错误记录只覆盖失败子集，三次成功查询也产生了页面动作。
+
+**如果你选了 C**　同一次 503 同时出现在两个记录集合里，直接相加多算了两次。
+
+</details>
+
 ---
 
 **继续动手**　[给 LogRocket 和 New Relic 定义同一个可核对的页面动作](../practice/06-rum/README.md)　·　[独立完成一道变式](../practice/06-rum/README.md#try-f0707)

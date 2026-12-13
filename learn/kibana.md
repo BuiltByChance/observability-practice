@@ -55,6 +55,25 @@ KQL 负责把不符合条件的记录排除，排序由表格控制，计数聚�
 
 [数据视图](https://www.elastic.co/docs/explore-analyze/find-and-organize/data-views)　·　[KQL 写法](https://www.elastic.co/docs/reference/query-languages/kql)　·　[Lens](https://www.elastic.co/docs/explore-analyze/visualize/lens)
 
+## 换个情况，自己判断
+
+在 Kibana 同一批记录中，筛选 status &gt;= 500 有 1 条，筛选 elapsed&#95;ms &gt;= 200 有 1 条，两条件用 AND 却是 0 条。说明什么？
+
+- **A**　满足两个条件的是不同的记录
+- **B**　必然是同一个请求先慢后失败
+- **C**　应该把两次的 1 相加，AND 的结果必定为 2
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** AND 只保留同一条记录同时满足两项的情况。两个非空集合可以没有交集。
+
+**如果你选了 B**　若同一条记录两个字段都过线，交集至少有一条。
+
+**如果你选了 C**　相加没有表达交集。要找满足任意一条的记录应研究 OR。
+
+</details>
+
 ---
 
 **继续动手**　[ELK 把散落日志变成能按请求编号调查的索引](../practice/03-elk/README.md)　·　[独立完成一道变式](../practice/03-elk/README.md#try-c0512)

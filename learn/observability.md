@@ -60,6 +60,25 @@ for e in events:
 
 [OpenTelemetry 的追踪与 span](https://opentelemetry.io/docs/concepts/signals/traces/)　·　[上下文传递](https://opentelemetry.io/docs/concepts/context-propagation/)
 
+## 换个情况，自己判断
+
+同一分钟图上出现错误率上升和最大耗时增加。怎样验证最慢的那一次是否恰好失败？
+
+- **A**　把两张图画成相同颜色就能确定因果
+- **B**　按请求标识核对同一次的状态和耗时
+- **C**　只查所有失败请求的数量就能找出最慢请求
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 聚合图把多次请求合在一起。查看同一请求的成对证据才可以验证两个现象是否属于同一次。
+
+**如果你选了 A**　图形同向只说明时间相近，缺少单次请求层面的对应关系。
+
+**如果你选了 C**　数量没有提供每一条记录分别用了多久，无法标出最慢者。
+
+</details>
+
 ---
 
 **继续动手**　[从四次书目请求看出错误、慢响应和抓取中断](../practice/01-metrics/README.md)　·　[独立完成一道变式](../practice/01-metrics/README.md#try-c0505)

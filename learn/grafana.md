@@ -67,6 +67,25 @@ sum(rate(shelf_http_requests_total{job="shelf"}[1m]))
 
 [新建仪表盘](https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/create-dashboard/)　·　[预置连接](https://grafana.com/docs/grafana/latest/administration/provisioning/)　·　[经典直方图](https://prometheus.io/docs/practices/histograms/)
 
+## 换个情况，自己判断
+
+Prometheus 查询得到失败比例 0.25，希望 Grafana 显示 25%。怎样避免面板出现 2500%？
+
+- **A**　先把 0.25 乘以 100，再用 0 到 1 的百分比单位
+- **B**　把查询窗口改成原来的百分之一就能修正单位
+- **C**　保留 0.25，选择以 0 到 1 为输入的百分比单位
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 这个显示单位会把小数比例转换成百分数。也可以选择先换算，再用匹配的 0 到 100 单位。
+
+**如果你选了 A**　先乘一次又在显示时乘一次，结果正好会放大到 2500%。
+
+**如果你选了 B**　时间范围影响统计样本。修改显示单位才是在解决这次量纲问题。
+
+</details>
+
 ---
 
 **继续动手**　[Grafana 把错误比例、延迟和采集状态放在同一屏](../practice/02-grafana/README.md)　·　[独立完成一道变式](../practice/02-grafana/README.md#try-c0507)

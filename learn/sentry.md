@@ -54,6 +54,25 @@ await Sentry.flush(2000);
 
 [筛掉不需要的事件](https://docs.sentry.io/platforms/javascript/configuration/filtering/)　·　[自定义传输](https://docs.sentry.io/platforms/javascript/configuration/transports/)　·　[浏览器 SDK 设置](https://docs.sentry.io/platforms/javascript/configuration/options/)
 
+## 换个情况，自己判断
+
+希望 Sentry 中的查书错误能关联本次后台请求，又无须保存读者输入的原始文字。哪种做法更合适？
+
+- **A**　所有字段都删掉，只记录页面曾经出过错
+- **B**　记录筛选过的错误、入口和关联标识
+- **C**　把搜索框原文和请求全部内容都放到错误标题里
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 先限定为定位故障必需的字段，检查最终事件内容和其他自动采集项，再决定是否发送。
+
+**如果你选了 A**　这虽减少了数据，却失去了把这次错误与后台请求连接起来的必要信息。
+
+**如果你选了 C**　错误标题可能长期保留并被很多维护人员查看，原始用户输入并非本题所需。
+
+</details>
+
 ---
 
 **继续动手**　[浏览器里点一次失败，用请求编号找到同一条服务端日志](../practice/05-browser/README.md)　·　[独立完成一道变式](../practice/05-browser/README.md#try-f0705)
